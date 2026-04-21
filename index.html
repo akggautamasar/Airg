@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AirNotes — All Source Files</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0e0b08; color: #c4b396; font-family: system-ui, sans-serif; padding: 16px; }
+  h1 { color: #f9f3e8; font-size: 22px; margin-bottom: 4px; }
+  .subtitle { color: #6b5f50; font-size: 13px; margin-bottom: 24px; }
+  .toc { background: #1c1610; border: 1px solid #332a22; border-radius: 12px; padding: 16px; margin-bottom: 28px; }
+  .toc h2 { color: #e8ddd0; font-size: 14px; margin-bottom: 10px; }
+  .toc a { display: block; color: #967852; font-size: 12px; font-family: monospace; padding: 3px 0; text-decoration: none; }
+  .file-block { margin-bottom: 28px; border: 1px solid #332a22; border-radius: 12px; overflow: hidden; }
+  .file-header { background: #1c1610; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .file-path { color: #967852; font-family: monospace; font-size: 12px; word-break: break-all; }
+  .copy-btn { background: #332a22; color: #c4b396; border: 1px solid #4a3c2e; border-radius: 8px; padding: 6px 14px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; margin-left: 10px; }
+  .copy-btn.copied { background: #2d4a2e; color: #4ade80; border-color: #4ade80; }
+  pre { background: #0a0806; padding: 16px; overflow-x: auto; font-size: 11px; line-height: 1.6; color: #c4b396; font-family: 'Courier New', monospace; white-space: pre; }
+  .section-title { color: #f9f3e8; font-size: 16px; font-weight: bold; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #332a22; }
+  .setup-box { background: #1c1610; border: 1px solid #4a3c2e; border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+  .setup-box h3 { color: #e8ddd0; font-size: 14px; margin-bottom: 10px; }
+  .setup-box p, .setup-box li { color: #967852; font-size: 13px; line-height: 1.7; }
+  .setup-box ol { padding-left: 18px; }
+  .setup-box code { background: #332a22; color: #c4b396; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<h1>📚 AirNotes</h1>
+<p class="subtitle">All source files — tap any "Copy" button, then paste into your editor</p>
+
+<div class="setup-box">
+  <h3>🚀 Setup Instructions</h3>
+  <ol>
+    <li>Create two folders: <code>airnotes/backend/</code> and <code>airnotes/frontend/src/</code></li>
+    <li>Copy each file below into its correct path</li>
+    <li>Run <code>cd backend && npm install && node server.js</code></li>
+    <li>Run <code>cd frontend && npm install && npm run dev</code></li>
+    <li>Open <code>http://localhost:5173</code> — password: <code>Airflix@2003</code></li>
+  </ol>
+</div>
+
+<div class="toc">
+  <h2>📁 File Index</h2>
+  <a href="#f1">backend/package.json</a>
+  <a href="#f2">backend/.env.example</a>
+  <a href="#f3">backend/server.js</a>
+  <a href="#f4">frontend/package.json</a>
+  <a href="#f5">frontend/vite.config.js</a>
+  <a href="#f6">frontend/tailwind.config.js</a>
+  <a href="#f7">frontend/postcss.config.js</a>
+  <a href="#f8">frontend/index.html</a>
+  <a href="#f9">frontend/src/index.css</a>
+  <a href="#f10">frontend/src/main.jsx</a>
+  <a href="#f11">frontend/src/App.jsx</a>
+  <a href="#f12">frontend/src/utils/api.js</a>
+  <a href="#f13">frontend/src/utils/storage.js</a>
+  <a href="#f14">frontend/src/utils/format.js</a>
+  <a href="#f15">frontend/src/store/AppContext.jsx</a>
+  <a href="#f16">frontend/src/pages/LoginPage.jsx</a>
+  <a href="#f17">frontend/src/pages/MainApp.jsx</a>
+  <a href="#f18">frontend/src/components/Sidebar.jsx</a>
+  <a href="#f19">frontend/src/components/ui/TopBar.jsx</a>
+  <a href="#f20">frontend/src/components/ui/SearchModal.jsx</a>
+  <a href="#f21">frontend/src/components/library/LibraryView.jsx</a>
+  <a href="#f22">frontend/src/components/library/FileCard.jsx</a>
+  <a href="#f23">frontend/src/components/reader/PDFReader.jsx</a>
+  <a href="#f24">frontend/src/components/reader/ThumbnailSidebar.jsx</a>
+  <a href="#f25">frontend/src/components/reader/AnnotationSidebar.jsx</a>
+  <a href="#f26">package.json (root)</a>
+</div>
+
+<!-- ==================== BACKEND ==================== -->
+<div class="section-title">⚙️ Backend</div>
+
+<div class="file-block" id="f1">
+<div class="file-header"><span class="file-path">backend/package.json</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>{
+  "name": "airnotes-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "jsonwebtoken": "^9.0.2",
+    "node-telegram-bot-api": "^0.64.0",
+    "axios": "^1.6.0",
+    "express-rate-limit": "^7.1.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}</pre>
+</div>
+
+<div class="file-block" id="f2">
+<div class="file-header"><span class="file-path">backend/.env.example</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre># Copy this to .env and fill in your values
+
+TELEGRAM_BOT_TOKEN=your_bot_token_here
+TELEGRAM_CHANNEL_ID=your_channel_id_here
+JWT_SECRET=change_this_to_a_long_random_secret
+APP_PASSWORD=Airflix@2003
+PORT=3001
+FRONTEND_URL=http://localhost:5173</pre>
+</div>
+
+<div class="file-block" id="f3">
+<div class="file-header"><span class="file-path">backend/server.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit');
+const TelegramBot = require('node-telegram-bot-api');
+const axios = require('axios');
+
+const app = express();
+const PORT = process.env.PORT || 3001;
+
+let bot = null;
+
+function initBot() {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token || token === 'your_bot_token_here') {
+    console.warn('⚠️  TELEGRAM_BOT_TOKEN not set. Using demo mode.');
+    return null;
+  }
+  try {
+    const b = new TelegramBot(token, { polling: false });
+    console.log('✅ Telegram bot initialized');
+    return b;
+  } catch (e) {
+    console.error('❌ Failed to init bot:', e.message);
+    return null;
+  }
+}
+
+bot = initBot();
+
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  credentials: true,
+}));
+app.use(express.json());
+app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 200 }));
+
+function requireAuth(req, res, next) {
+  const auth = req.headers.authorization;
+  if (!auth || !auth.startsWith('Bearer ')) return res.status(401).json({ error: 'Unauthorized' });
+  try {
+    const decoded = jwt.verify(auth.slice(7), process.env.JWT_SECRET || 'dev_secret');
+    req.user = decoded;
+    next();
+  } catch {
+    res.status(401).json({ error: 'Invalid or expired token' });
+  }
+}
+
+const DEMO_FILES = [
+  { id: 'demo_1', message_id: 1001, file_id: 'demo_file_1', name: 'The Art of War - Sun Tzu.pdf', size: 2457600, date: Date.now()/1000 - 86400*7, mime_type: 'application/pdf', caption: 'Classic military strategy' },
+  { id: 'demo_2', message_id: 1002, file_id: 'demo_file_2', name: 'Atomic Habits - James Clear.pdf', size: 8912896, date: Date.now()/1000 - 86400*3, mime_type: 'application/pdf', caption: 'Build good habits' },
+  { id: 'demo_3', message_id: 1003, file_id: 'demo_file_3', name: 'Deep Work - Cal Newport.pdf', size: 5242880, date: Date.now()/1000 - 86400*1, mime_type: 'application/pdf', caption: 'Rules for focused success' },
+  { id: 'demo_4', message_id: 1004, file_id: 'demo_file_4', name: 'Thinking Fast and Slow.pdf', size: 12582912, date: Date.now()/1000 - 86400*14, mime_type: 'application/pdf', caption: 'Dual process theory' },
+  { id: 'demo_5', message_id: 1005, file_id: 'demo_file_5', name: 'Zero to One - Peter Thiel.pdf', size: 4194304, date: Date.now()/1000 - 86400*21, mime_type: 'application/pdf', caption: 'Notes on startups' },
+  { id: 'demo_6', message_id: 1006, file_id: 'demo_file_6', name: 'The Pragmatic Programmer.pdf', size: 9437184, date: Date.now()/1000 - 86400*5, mime_type: 'application/pdf', caption: 'Your journey to mastery' },
+];
+
+async function fetchChannelMessages(channelId) {
+  if (!bot) return DEMO_FILES;
+  try {
+    const updates = await bot.getUpdates({ limit: 100, allowed_updates: ['channel_post'] });
+    const files = [];
+    for (const update of updates) {
+      const msg = update.channel_post;
+      if (!msg || msg.chat.id.toString() !== channelId.toString()) continue;
+      if (!msg.document || msg.document.mime_type !== 'application/pdf') continue;
+      const doc = msg.document;
+      files.push({
+        id: `msg_${msg.message_id}`,
+        message_id: msg.message_id,
+        file_id: doc.file_id,
+        name: doc.file_name || `Document_${msg.message_id}.pdf`,
+        size: doc.file_size || 0,
+        date: msg.date,
+        mime_type: doc.mime_type,
+        caption: msg.caption || '',
+      });
+    }
+    return files.length > 0 ? files : DEMO_FILES;
+  } catch (e) {
+    console.error('Telegram fetch error:', e.message);
+    return DEMO_FILES;
+  }
+}
+
+async function getFileDownloadUrl(fileId) {
+  if (!bot || fileId.startsWith('demo_')) {
+    return 'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF1.pdf';
+  }
+  try {
+    const file = await bot.getFile(fileId);
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    return `https://api.telegram.org/file/bot${token}/${file.file_path}`;
+  } catch (e) {
+    throw new Error('Failed to get file URL');
+  }
+}
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', telegram: bot ? 'connected' : 'demo_mode', version: '1.0.0' });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const { password } = req.body;
+  if (password !== (process.env.APP_PASSWORD || 'Airflix@2003')) {
+    return res.status(401).json({ error: 'Invalid password' });
+  }
+  const token = jwt.sign(
+    { authenticated: true, loginAt: Date.now() },
+    process.env.JWT_SECRET || 'dev_secret',
+    { expiresIn: '7d' }
+  );
+  res.json({ token, message: 'Login successful', demo_mode: !bot });
+});
+
+app.get('/api/auth/verify', requireAuth, (req, res) => {
+  res.json({ valid: true, demo_mode: !bot });
+});
+
+app.get('/api/files', requireAuth, async (req, res) => {
+  try {
+    const channelId = process.env.TELEGRAM_CHANNEL_ID || 'demo';
+    const files = await fetchChannelMessages(channelId);
+    res.json({ files, total: files.length, demo_mode: !bot });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.get('/api/files/:fileId/url', requireAuth, async (req, res) => {
+  try {
+    const url = await getFileDownloadUrl(req.params.fileId);
+    res.json({ url, expires_in: 3600 });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.get('/api/files/:fileId/stream', requireAuth, async (req, res) => {
+  try {
+    const url = await getFileDownloadUrl(req.params.fileId);
+    const range = req.headers.range;
+    const headers = { 'User-Agent': 'AirNotes/1.0' };
+    if (range) headers['Range'] = range;
+    const response = await axios({
+      method: 'GET', url, responseType: 'stream',
+      headers, validateStatus: (s) => s < 500,
+    });
+    res.status(response.status);
+    res.setHeader('Content-Type', response.headers['content-type'] || 'application/pdf');
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    if (response.headers['content-length']) res.setHeader('Content-Length', response.headers['content-length']);
+    if (response.headers['content-range']) res.setHeader('Content-Range', response.headers['content-range']);
+    response.data.pipe(res);
+  } catch (e) {
+    res.status(500).json({ error: 'Failed to stream file' });
+  }
+});
+
+app.get('/api/search', requireAuth, async (req, res) => {
+  const { q } = req.query;
+  if (!q) return res.json({ files: [] });
+  try {
+    const channelId = process.env.TELEGRAM_CHANNEL_ID || 'demo';
+    const allFiles = await fetchChannelMessages(channelId);
+    const query = q.toLowerCase();
+    const results = allFiles.filter(f =>
+      f.name.toLowerCase().includes(query) ||
+      (f.caption && f.caption.toLowerCase().includes(query))
+    );
+    res.json({ files: results, query: q });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.get('/api/telegram/info', requireAuth, async (req, res) => {
+  if (!bot) return res.json({ connected: false, mode: 'demo' });
+  try {
+    const me = await bot.getMe();
+    res.json({ connected: true, bot: me });
+  } catch (e) {
+    res.json({ connected: false, error: e.message });
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`\n🚀 AirNotes Backend running on http://localhost:${PORT}`);
+  console.log(`📡 Telegram: ${bot ? 'Connected' : 'Demo Mode'}\n`);
+});</pre>
+</div>
+
+<!-- ==================== FRONTEND CONFIG ==================== -->
+<div class="section-title">🎨 Frontend Config</div>
+
+<div class="file-block" id="f4">
+<div class="file-header"><span class="file-path">frontend/package.json</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>{
+  "name": "airnotes-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "pdfjs-dist": "^4.0.379",
+    "idb": "^8.0.0",
+    "lucide-react": "^0.344.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.1.4",
+    "tailwindcss": "^3.4.1",
+    "autoprefixer": "^10.4.18",
+    "postcss": "^8.4.35"
+  }
+}</pre>
+</div>
+
+<div class="file-block" id="f5">
+<div class="file-header"><span class="file-path">frontend/vite.config.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': { target: 'http://localhost:3001', changeOrigin: true }
+    }
+  },
+  optimizeDeps: { include: ['pdfjs-dist'] }
+});</pre>
+</div>
+
+<div class="file-block" id="f6">
+<div class="file-header"><span class="file-path">frontend/tailwind.config.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Playfair Display', 'Georgia', 'serif'],
+        body: ['DM Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      colors: {
+        ink: {
+          50: '#f7f4ef', 100: '#ede7dc', 200: '#d9ceba', 300: '#c4b396',
+          400: '#ac9470', 500: '#967852', 600: '#7d6344', 700: '#634f38',
+          800: '#4a3c2e', 900: '#332a22', 950: '#1c1610',
+        },
+        paper: {
+          50: '#fdfaf5', 100: '#f9f3e8', 200: '#f3e8d0',
+          300: '#ebdab5', 400: '#e0c990',
+        },
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.3s ease-out',
+        'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        'slide-in': 'slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+      keyframes: {
+        fadeIn: { from: { opacity: 0 }, to: { opacity: 1 } },
+        slideUp: { from: { opacity: 0, transform: 'translateY(12px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+        slideIn: { from: { opacity: 0, transform: 'translateX(-12px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
+      }
+    }
+  },
+  plugins: []
+};</pre>
+</div>
+
+<div class="file-block" id="f7">
+<div class="file-header"><span class="file-path">frontend/postcss.config.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>export default {
+  plugins: { tailwindcss: {}, autoprefixer: {} }
+};</pre>
+</div>
+
+<div class="file-block" id="f8">
+<div class="file-header"><span class="file-path">frontend/index.html</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;AirNotes — Your Digital Library&lt;/title&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /&gt;
+  &lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;📚&lt;/text&gt;&lt;/svg&gt;" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+  &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+
+<!-- ==================== FRONTEND SRC ==================== -->
+<div class="section-title">⚛️ Frontend Source</div>
+
+<div class="file-block" id="f9">
+<div class="file-header"><span class="file-path">frontend/src/index.css</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { @apply bg-ink-950 text-ink-100 font-body; -webkit-font-smoothing: antialiased; }
+  ::selection { @apply bg-ink-600 text-paper-50; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-ink-600; }
+}
+
+@layer components {
+  .glass { @apply bg-ink-900/80 backdrop-blur-md border border-ink-800/50; }
+  .card-hover { @apply transition-all duration-200 hover:bg-ink-800/60 hover:border-ink-600/50; }
+  .btn-primary { @apply bg-ink-600 hover:bg-ink-500 text-paper-50 font-body font-medium px-4 py-2 rounded-lg transition-all duration-150 active:scale-95; }
+  .btn-ghost { @apply text-ink-300 hover:text-ink-100 hover:bg-ink-800/60 px-3 py-2 rounded-lg transition-all duration-150; }
+  .sidebar-item { @apply flex items-center gap-3 px-3 py-2 rounded-lg text-ink-400 hover:text-ink-100 hover:bg-ink-800/60 cursor-pointer transition-all duration-150 text-sm font-medium; }
+  .sidebar-item.active { @apply bg-ink-800 text-ink-100 border border-ink-700/50; }
+  .highlight-yellow { background: rgba(250, 204, 21, 0.35); border-radius: 2px; }
+  .highlight-green  { background: rgba(74, 222, 128, 0.35); border-radius: 2px; }
+  .highlight-blue   { background: rgba(96, 165, 250, 0.35); border-radius: 2px; }
+  .highlight-pink   { background: rgba(251, 113, 133, 0.35); border-radius: 2px; }
+}
+
+.pdf-page-wrapper { position: relative; display: inline-block; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+.pdf-page-wrapper canvas { display: block; }
+.progress-bar { height: 2px; background: linear-gradient(90deg, #967852, #c4b396); transition: width 0.3s ease; }
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #1c1610 25%, #332a22 50%, #1c1610 75%);
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}</pre>
+</div>
+
+<div class="file-block" id="f10">
+<div class="file-header"><span class="file-path">frontend/src/main.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;
+);</pre>
+</div>
+
+<div class="file-block" id="f11">
+<div class="file-header"><span class="file-path">frontend/src/App.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React from 'react';
+import { AppProvider, useApp } from './store/AppContext';
+import LoginPage from './pages/LoginPage';
+import MainApp from './pages/MainApp';
+
+function AppInner() {
+  const { state } = useApp();
+  return state.isAuthenticated ? &lt;MainApp /&gt; : &lt;LoginPage /&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;AppProvider&gt;
+      &lt;AppInner /&gt;
+    &lt;/AppProvider&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f12">
+<div class="file-header"><span class="file-path">frontend/src/utils/api.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+
+function getToken() { return localStorage.getItem('airnotes_token'); }
+
+async function request(path, options = {}) {
+  const token = getToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...options.headers,
+  };
+  const res = await fetch(`${BASE_URL}${path}`, { ...options, headers });
+  if (res.status === 401) { localStorage.removeItem('airnotes_token'); window.location.reload(); return; }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+export const api = {
+  login: (password) => request('/auth/login', { method: 'POST', body: JSON.stringify({ password }) }),
+  verify: () => request('/auth/verify'),
+  getFiles: () => request('/files'),
+  getFileUrl: (fileId) => request(`/files/${fileId}/url`),
+  getStreamUrl: (fileId) => `${BASE_URL}/files/${encodeURIComponent(fileId)}/stream`,
+  search: (q) => request(`/search?q=${encodeURIComponent(q)}`),
+  telegramInfo: () => request('/telegram/info'),
+};</pre>
+</div>
+
+<div class="file-block" id="f13">
+<div class="file-header"><span class="file-path">frontend/src/utils/storage.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import { openDB } from 'idb';
+
+const DB_NAME = 'airnotes_db';
+const DB_VERSION = 1;
+let dbPromise = null;
+
+function getDB() {
+  if (!dbPromise) {
+    dbPromise = openDB(DB_NAME, DB_VERSION, {
+      upgrade(db) {
+        if (!db.objectStoreNames.contains('highlights')) {
+          const hs = db.createObjectStore('highlights', { keyPath: 'id', autoIncrement: true });
+          hs.createIndex('fileId', 'fileId'); hs.createIndex('page', 'page');
+        }
+        if (!db.objectStoreNames.contains('bookmarks')) {
+          const bs = db.createObjectStore('bookmarks', { keyPath: 'id', autoIncrement: true });
+          bs.createIndex('fileId', 'fileId');
+        }
+        if (!db.objectStoreNames.contains('progress')) db.createObjectStore('progress', { keyPath: 'fileId' });
+        if (!db.objectStoreNames.contains('folders')) {
+          const fs = db.createObjectStore('folders', { keyPath: 'id' });
+          fs.createIndex('parentId', 'parentId');
+        }
+        if (!db.objectStoreNames.contains('fileAssignments')) {
+          const fa = db.createObjectStore('fileAssignments', { keyPath: 'fileId' });
+          fa.createIndex('folderId', 'folderId');
+        }
+        if (!db.objectStoreNames.contains('recent')) db.createObjectStore('recent', { keyPath: 'fileId' });
+        if (!db.objectStoreNames.contains('tags')) {
+          const ts = db.createObjectStore('tags', { keyPath: 'id', autoIncrement: true });
+          ts.createIndex('fileId', 'fileId');
+        }
+      }
+    });
+  }
+  return dbPromise;
+}
+
+export const highlightStore = {
+  async add(fileId, page, text, color = 'yellow', note = '') {
+    const db = await getDB();
+    return db.add('highlights', { fileId, page, text, color, note, createdAt: Date.now() });
+  },
+  async getByFile(fileId) { const db = await getDB(); return db.getAllFromIndex('highlights', 'fileId', fileId); },
+  async delete(id) { const db = await getDB(); return db.delete('highlights', id); },
+  async update(id, updates) { const db = await getDB(); const e = await db.get('highlights', id); return db.put('highlights', { ...e, ...updates }); }
+};
+
+export const bookmarkStore = {
+  async add(fileId, page, label = '') {
+    const db = await getDB();
+    const existing = await db.getAllFromIndex('bookmarks', 'fileId', fileId);
+    if (existing.some(b => b.page === page)) return null;
+    return db.add('bookmarks', { fileId, page, label, createdAt: Date.now() });
+  },
+  async remove(fileId, page) {
+    const db = await getDB();
+    const all = await db.getAllFromIndex('bookmarks', 'fileId', fileId);
+    const bm = all.find(b => b.page === page);
+    if (bm) await db.delete('bookmarks', bm.id);
+  },
+  async getByFile(fileId) { const db = await getDB(); return db.getAllFromIndex('bookmarks', 'fileId', fileId); },
+  async isBookmarked(fileId, page) { const bms = await this.getByFile(fileId); return bms.some(b => b.page === page); }
+};
+
+export const progressStore = {
+  async save(fileId, currentPage, totalPages) {
+    const db = await getDB();
+    return db.put('progress', { fileId, currentPage, totalPages, percent: Math.round((currentPage/totalPages)*100), updatedAt: Date.now() });
+  },
+  async get(fileId) { const db = await getDB(); return db.get('progress', fileId); },
+  async getAll() { const db = await getDB(); return db.getAll('progress'); }
+};
+
+export const folderStore = {
+  async create(name, parentId = null) {
+    const db = await getDB();
+    const id = `folder_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    await db.put('folders', { id, name, parentId, createdAt: Date.now() });
+    return id;
+  },
+  async getAll() { const db = await getDB(); return db.getAll('folders'); },
+  async rename(id, name) { const db = await getDB(); const f = await db.get('folders', id); return db.put('folders', { ...f, name }); },
+  async delete(id) {
+    const db = await getDB();
+    await db.delete('folders', id);
+    const assignments = await db.getAllFromIndex('fileAssignments', 'folderId', id);
+    for (const a of assignments) await db.delete('fileAssignments', a.fileId);
+  },
+  async assignFile(fileId, folderId) { const db = await getDB(); return db.put('fileAssignments', { fileId, folderId, assignedAt: Date.now() }); },
+  async unassignFile(fileId) { const db = await getDB(); return db.delete('fileAssignments', fileId); },
+  async getFilesInFolder(folderId) { const db = await getDB(); return db.getAllFromIndex('fileAssignments', 'folderId', folderId); }
+};
+
+export const recentStore = {
+  async touch(fileId, fileName) { const db = await getDB(); return db.put('recent', { fileId, fileName, openedAt: Date.now() }); },
+  async getAll(limit = 10) {
+    const db = await getDB();
+    const all = await db.getAll('recent');
+    return all.sort((a, b) => b.openedAt - a.openedAt).slice(0, limit);
+  }
+};</pre>
+</div>
+
+<div class="file-block" id="f14">
+<div class="file-header"><span class="file-path">frontend/src/utils/format.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>export function formatSize(bytes) {
+  if (!bytes) return '—';
+  if (bytes &lt; 1024) return `${bytes} B`;
+  if (bytes &lt; 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+export function formatDate(unixTs) {
+  if (!unixTs) return '—';
+  return new Date(unixTs * 1000).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+export function formatRelativeDate(unixTs) {
+  if (!unixTs) return '—';
+  const diff = Date.now() / 1000 - unixTs;
+  if (diff &lt; 60) return 'Just now';
+  if (diff &lt; 3600) return `${Math.floor(diff / 60)}m ago`;
+  if (diff &lt; 86400) return `${Math.floor(diff / 3600)}h ago`;
+  if (diff &lt; 86400 * 7) return `${Math.floor(diff / 86400)}d ago`;
+  return formatDate(unixTs);
+}
+
+export function cleanFileName(name) {
+  return name.replace(/\.pdf$/i, '').replace(/[-_]/g, ' ').trim();
+}
+
+export function getInitials(name) {
+  return cleanFileName(name).split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+}
+
+export function stringToColor(str) {
+  let hash = 0;
+  for (let i = 0; i &lt; str.length; i++) hash = str.charCodeAt(i) + ((hash &lt;&lt; 5) - hash);
+  return `hsl(${Math.abs(hash) % 360}, 35%, 45%)`;
+}</pre>
+</div>
+
+<div class="file-block" id="f15">
+<div class="file-header"><span class="file-path">frontend/src/store/AppContext.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { createContext, useContext, useReducer, useCallback } from 'react';
+
+const AppContext = createContext(null);
+
+const initialState = {
+  isAuthenticated: !!localStorage.getItem('airnotes_token'),
+  demoMode: false,
+  files: [], filesLoading: false, filesError: null,
+  viewMode: localStorage.getItem('viewMode') || 'grid',
+  activeSection: 'library',
+  searchQuery: '', searchResults: [], isSearching: false,
+  folders: [], activeFolderId: null, fileAssignments: {},
+  openFile: null, readerMode: 'dark',
+  recentFiles: [],
+  highlights: {}, bookmarks: {},
+};
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'SET_AUTH': return { ...state, isAuthenticated: action.payload, demoMode: action.demoMode || false };
+    case 'LOGOUT': return { ...initialState, isAuthenticated: false };
+    case 'SET_FILES': return { ...state, files: action.payload, filesLoading: false, filesError: null };
+    case 'SET_FILES_LOADING': return { ...state, filesLoading: action.payload };
+    case 'SET_FILES_ERROR': return { ...state, filesError: action.payload, filesLoading: false };
+    case 'SET_VIEW_MODE': localStorage.setItem('viewMode', action.payload); return { ...state, viewMode: action.payload };
+    case 'SET_ACTIVE_SECTION': return { ...state, activeSection: action.payload, activeFolderId: null };
+    case 'SET_SEARCH_QUERY': return { ...state, searchQuery: action.payload };
+    case 'SET_SEARCH_RESULTS': return { ...state, searchResults: action.payload, isSearching: false };
+    case 'SET_SEARCHING': return { ...state, isSearching: action.payload };
+    case 'SET_FOLDERS': return { ...state, folders: action.payload };
+    case 'ADD_FOLDER': return { ...state, folders: [...state.folders, action.payload] };
+    case 'REMOVE_FOLDER': return { ...state, folders: state.folders.filter(f => f.id !== action.payload) };
+    case 'RENAME_FOLDER': return { ...state, folders: state.folders.map(f => f.id === action.payload.id ? { ...f, name: action.payload.name } : f) };
+    case 'SET_ACTIVE_FOLDER': return { ...state, activeFolderId: action.payload, activeSection: 'folder' };
+    case 'ASSIGN_FILE': return { ...state, fileAssignments: { ...state.fileAssignments, [action.fileId]: action.folderId } };
+    case 'UNASSIGN_FILE': { const n = { ...state.fileAssignments }; delete n[action.fileId]; return { ...state, fileAssignments: n }; }
+    case 'SET_FILE_ASSIGNMENTS': return { ...state, fileAssignments: action.payload };
+    case 'OPEN_FILE': return { ...state, openFile: action.payload };
+    case 'CLOSE_FILE': return { ...state, openFile: null };
+    case 'SET_READER_MODE': return { ...state, readerMode: action.payload };
+    case 'SET_RECENT': return { ...state, recentFiles: action.payload };
+    case 'ADD_RECENT': return { ...state, recentFiles: [action.payload, ...state.recentFiles.filter(r => r.fileId !== action.payload.fileId)].slice(0, 20) };
+    case 'SET_HIGHLIGHTS': return { ...state, highlights: { ...state.highlights, [action.fileId]: action.payload } };
+    case 'ADD_HIGHLIGHT': return { ...state, highlights: { ...state.highlights, [action.fileId]: [...(state.highlights[action.fileId] || []), action.payload] } };
+    case 'REMOVE_HIGHLIGHT': return { ...state, highlights: { ...state.highlights, [action.fileId]: (state.highlights[action.fileId] || []).filter(h => h.id !== action.id) } };
+    case 'SET_BOOKMARKS': return { ...state, bookmarks: { ...state.bookmarks, [action.fileId]: action.payload } };
+    case 'SET_DEMO_MODE': return { ...state, demoMode: action.payload };
+    default: return state;
+  }
+}
+
+export function AppProvider({ children }) {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const actions = {
+    setAuth: useCallback((val, demoMode) => dispatch({ type: 'SET_AUTH', payload: val, demoMode }), []),
+    logout: useCallback(() => { localStorage.removeItem('airnotes_token'); dispatch({ type: 'LOGOUT' }); }, []),
+    setFiles: useCallback((f) => dispatch({ type: 'SET_FILES', payload: f }), []),
+    setFilesLoading: useCallback((v) => dispatch({ type: 'SET_FILES_LOADING', payload: v }), []),
+    setFilesError: useCallback((e) => dispatch({ type: 'SET_FILES_ERROR', payload: e }), []),
+    setViewMode: useCallback((v) => dispatch({ type: 'SET_VIEW_MODE', payload: v }), []),
+    setActiveSection: useCallback((s) => dispatch({ type: 'SET_ACTIVE_SECTION', payload: s }), []),
+    setSearchQuery: useCallback((q) => dispatch({ type: 'SET_SEARCH_QUERY', payload: q }), []),
+    setSearchResults: useCallback((r) => dispatch({ type: 'SET_SEARCH_RESULTS', payload: r }), []),
+    setSearching: useCallback((v) => dispatch({ type: 'SET_SEARCHING', payload: v }), []),
+    setFolders: useCallback((f) => dispatch({ type: 'SET_FOLDERS', payload: f }), []),
+    addFolder: useCallback((f) => dispatch({ type: 'ADD_FOLDER', payload: f }), []),
+    removeFolder: useCallback((id) => dispatch({ type: 'REMOVE_FOLDER', payload: id }), []),
+    renameFolder: useCallback((id, name) => dispatch({ type: 'RENAME_FOLDER', payload: { id, name } }), []),
+    setActiveFolder: useCallback((id) => dispatch({ type: 'SET_ACTIVE_FOLDER', payload: id }), []),
+    assignFile: useCallback((fileId, folderId) => dispatch({ type: 'ASSIGN_FILE', fileId, folderId }), []),
+    unassignFile: useCallback((fileId) => dispatch({ type: 'UNASSIGN_FILE', fileId }), []),
+    setFileAssignments: useCallback((a) => dispatch({ type: 'SET_FILE_ASSIGNMENTS', payload: a }), []),
+    openFile: useCallback((file) => dispatch({ type: 'OPEN_FILE', payload: file }), []),
+    closeFile: useCallback(() => dispatch({ type: 'CLOSE_FILE' }), []),
+    setReaderMode: useCallback((m) => dispatch({ type: 'SET_READER_MODE', payload: m }), []),
+    setRecent: useCallback((r) => dispatch({ type: 'SET_RECENT', payload: r }), []),
+    addRecent: useCallback((r) => dispatch({ type: 'ADD_RECENT', payload: r }), []),
+    setHighlights: useCallback((fileId, hl) => dispatch({ type: 'SET_HIGHLIGHTS', fileId, payload: hl }), []),
+    addHighlight: useCallback((fileId, hl) => dispatch({ type: 'ADD_HIGHLIGHT', fileId, payload: hl }), []),
+    removeHighlight: useCallback((fileId, id) => dispatch({ type: 'REMOVE_HIGHLIGHT', fileId, id }), []),
+    setBookmarks: useCallback((fileId, bm) => dispatch({ type: 'SET_BOOKMARKS', fileId, payload: bm }), []),
+    setDemoMode: useCallback((v) => dispatch({ type: 'SET_DEMO_MODE', payload: v }), []),
+  };
+  return &lt;AppContext.Provider value={{ state, actions }}&gt;{children}&lt;/AppContext.Provider&gt;;
+}
+
+export function useApp() {
+  const ctx = useContext(AppContext);
+  if (!ctx) throw new Error('useApp must be used inside AppProvider');
+  return ctx;
+}</pre>
+</div>
+
+<div class="file-block" id="f16">
+<div class="file-header"><span class="file-path">frontend/src/pages/LoginPage.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useState } from 'react';
+import { useApp } from '../store/AppContext';
+import { api } from '../utils/api';
+
+export default function LoginPage() {
+  const { actions } = useApp();
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    setError(''); setLoading(true);
+    try {
+      const res = await api.login(password);
+      localStorage.setItem('airnotes_token', res.token);
+      actions.setAuth(true, res.demo_mode);
+    } catch (err) {
+      setError(err.message || 'Invalid password');
+    } finally { setLoading(false); }
+  }
+
+  return (
+    &lt;div className="min-h-screen bg-ink-950 flex items-center justify-center p-4"&gt;
+      &lt;div className="absolute inset-0 overflow-hidden pointer-events-none"&gt;
+        &lt;div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-ink-700/10 rounded-full blur-3xl" /&gt;
+      &lt;/div&gt;
+      &lt;div className="relative w-full max-w-sm animate-slide-up"&gt;
+        &lt;div className="text-center mb-10"&gt;
+          &lt;div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-ink-800 border border-ink-700/50 mb-4 shadow-xl"&gt;
+            &lt;span className="text-3xl"&gt;📚&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;h1 className="font-display text-3xl font-bold text-paper-50 mb-1"&gt;AirNotes&lt;/h1&gt;
+          &lt;p className="text-ink-400 text-sm"&gt;Your Telegram-powered digital library&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;form onSubmit={handleLogin} className="glass rounded-2xl p-8 shadow-2xl"&gt;
+          &lt;div className="mb-6"&gt;
+            &lt;label className="block text-ink-300 text-sm font-medium mb-2"&gt;Access Password&lt;/label&gt;
+            &lt;input type="password" value={password} onChange={e =&gt; setPassword(e.target.value)}
+              placeholder="Enter your password" autoFocus
+              className="w-full bg-ink-900/80 border border-ink-700/50 rounded-xl px-4 py-3 text-ink-100 placeholder-ink-600 focus:outline-none focus:border-ink-500 transition-all" /&gt;
+          &lt;/div&gt;
+          {error &amp;&amp; &lt;div className="mb-4 text-red-400 text-sm bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2"&gt;{error}&lt;/div&gt;}
+          &lt;button type="submit" disabled={loading || !password} className="w-full btn-primary py-3 rounded-xl text-sm disabled:opacity-50"&gt;
+            {loading ? 'Signing in…' : 'Enter Library'}
+          &lt;/button&gt;
+          &lt;p className="mt-5 text-center text-ink-600 text-xs"&gt;Default: &lt;span className="font-mono text-ink-500"&gt;Airflix@2003&lt;/span&gt;&lt;/p&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f17">
+<div class="file-header"><span class="file-path">frontend/src/pages/MainApp.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useEffect, useState } from 'react';
+import { useApp } from '../store/AppContext';
+import { api } from '../utils/api';
+import Sidebar from '../components/Sidebar';
+import TopBar from '../components/ui/TopBar';
+import LibraryView from '../components/library/LibraryView';
+import PDFReader from '../components/reader/PDFReader';
+import SearchModal from '../components/ui/SearchModal';
+
+export default function MainApp() {
+  const { state, actions } = useApp();
+  const [showSearch, setShowSearch] = useState(false);
+
+  useEffect(() => {
+    const handler = (e) => {
+      if ((e.metaKey || e.ctrlKey) &amp;&amp; e.key === 'k') { e.preventDefault(); if (!state.openFile) setShowSearch(true); }
+    };
+    window.addEventListener('keydown', handler);
+    return () =&gt; window.removeEventListener('keydown', handler);
+  }, [state.openFile]);
+
+  useEffect(() => { api.verify().catch(() =&gt; actions.logout()); }, []);
+
+  return (
+    &lt;div className="h-screen flex overflow-hidden bg-ink-950"&gt;
+      &lt;Sidebar onSearch={() =&gt; setShowSearch(true)} /&gt;
+      &lt;div className="flex-1 flex flex-col overflow-hidden"&gt;
+        &lt;TopBar onSearchOpen={() =&gt; setShowSearch(true)} /&gt;
+        &lt;LibraryView /&gt;
+      &lt;/div&gt;
+      {state.openFile &amp;&amp; &lt;PDFReader /&gt;}
+      {showSearch &amp;&amp; !state.openFile &amp;&amp; &lt;SearchModal onClose={() =&gt; setShowSearch(false)} /&gt;}
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<!-- remaining components are in the second half — split for mobile load -->
+<div class="file-block" id="f18">
+<div class="file-header"><span class="file-path">frontend/src/components/Sidebar.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useState } from 'react';
+import { BookOpen, Clock, Search, LogOut, Plus, ChevronRight, ChevronDown, Folder, Wifi, WifiOff } from 'lucide-react';
+import { useApp } from '../store/AppContext';
+import { folderStore } from '../utils/storage';
+
+export default function Sidebar({ onSearch }) {
+  const { state, actions } = useApp();
+  const [expandedFolders, setExpandedFolders] = useState(new Set());
+  const [creatingFolder, setCreatingFolder] = useState(false);
+  const [newFolderName, setNewFolderName] = useState('');
+  const [renamingId, setRenamingId] = useState(null);
+  const [renameValue, setRenameValue] = useState('');
+  const rootFolders = state.folders.filter(f =&gt; !f.parentId);
+
+  async function createFolder() {
+    if (!newFolderName.trim()) return;
+    const id = await folderStore.create(newFolderName.trim());
+    actions.addFolder({ id, name: newFolderName.trim(), parentId: null, createdAt: Date.now() });
+    setNewFolderName(''); setCreatingFolder(false);
+  }
+
+  async function doRename(folderId) {
+    if (!renameValue.trim()) return;
+    await folderStore.rename(folderId, renameValue.trim());
+    actions.renameFolder(folderId, renameValue.trim());
+    setRenamingId(null);
+  }
+
+  async function deleteFolder(folderId) {
+    await folderStore.delete(folderId);
+    actions.removeFolder(folderId);
+    if (state.activeFolderId === folderId) actions.setActiveSection('library');
+  }
+
+  const navItems = [
+    { key: 'library', icon: BookOpen, label: 'Library', count: state.files.length },
+    { key: 'recent', icon: Clock, label: 'Recent', count: state.recentFiles.length },
+  ];
+
+  return (
+    &lt;aside className="w-60 h-full bg-ink-950 border-r border-ink-800/60 flex flex-col"&gt;
+      &lt;div className="px-5 py-5 border-b border-ink-800/40"&gt;
+        &lt;div className="flex items-center gap-3"&gt;
+          &lt;div className="w-8 h-8 rounded-xl bg-ink-800 border border-ink-700/50 flex items-center justify-center text-lg"&gt;📚&lt;/div&gt;
+          &lt;div&gt;
+            &lt;h1 className="font-display text-base font-bold text-paper-100"&gt;AirNotes&lt;/h1&gt;
+            &lt;div className="flex items-center gap-1 mt-0.5"&gt;
+              {state.demoMode
+                ? &lt;&gt;&lt;WifiOff size={9} className="text-amber-500" /&gt;&lt;span className="text-amber-500 text-[10px]"&gt;Demo Mode&lt;/span&gt;&lt;/&gt;
+                : &lt;&gt;&lt;Wifi size={9} className="text-emerald-500" /&gt;&lt;span className="text-emerald-500 text-[10px]"&gt;Connected&lt;/span&gt;&lt;/&gt;}
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div className="px-3 py-3"&gt;
+        &lt;button onClick={onSearch} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-ink-800/50 border border-ink-700/30 text-ink-400 text-sm hover:bg-ink-800 hover:text-ink-200 transition-all"&gt;
+          &lt;Search size={14} /&gt;
+          &lt;span className="flex-1 text-left text-xs"&gt;Search PDFs…&lt;/span&gt;
+          &lt;kbd className="text-[10px] bg-ink-700/50 px-1.5 py-0.5 rounded text-ink-500"&gt;⌘K&lt;/kbd&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;nav className="px-3 space-y-0.5"&gt;
+        {navItems.map(item =&gt; (
+          &lt;button key={item.key} onClick={() =&gt; actions.setActiveSection(item.key)}
+            className={`sidebar-item w-full ${state.activeSection === item.key &amp;&amp; !state.activeFolderId ? 'active' : ''}`}&gt;
+            &lt;item.icon size={15} /&gt;
+            &lt;span className="flex-1 text-left"&gt;{item.label}&lt;/span&gt;
+            {item.count &gt; 0 &amp;&amp; &lt;span className="text-[10px] bg-ink-700/60 text-ink-400 px-1.5 py-0.5 rounded-full"&gt;{item.count}&lt;/span&gt;}
+          &lt;/button&gt;
+        ))}
+      &lt;/nav&gt;
+      &lt;div className="px-3 mt-4 flex-1 overflow-y-auto"&gt;
+        &lt;div className="flex items-center justify-between mb-2 px-1"&gt;
+          &lt;span className="text-[10px] font-semibold uppercase tracking-widest text-ink-600"&gt;Folders&lt;/span&gt;
+          &lt;button onClick={() =&gt; setCreatingFolder(true)} className="text-ink-600 hover:text-ink-300"&gt;&lt;Plus size={13} /&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        {creatingFolder &amp;&amp; (
+          &lt;div className="mb-2 flex gap-1"&gt;
+            &lt;input autoFocus value={newFolderName} onChange={e =&gt; setNewFolderName(e.target.value)}
+              onKeyDown={e =&gt; { if (e.key === 'Enter') createFolder(); if (e.key === 'Escape') setCreatingFolder(false); }}
+              placeholder="Folder name"
+              className="flex-1 bg-ink-800 border border-ink-600 rounded-lg px-2 py-1 text-xs text-ink-100 focus:outline-none" /&gt;
+            &lt;button onClick={createFolder} className="text-ink-300 px-1"&gt;✓&lt;/button&gt;
+          &lt;/div&gt;
+        )}
+        {rootFolders.length === 0 &amp;&amp; !creatingFolder &amp;&amp; &lt;p className="text-ink-700 text-xs px-1 py-2"&gt;No folders yet&lt;/p&gt;}
+        {rootFolders.map(folder =&gt; (
+          &lt;FolderItem key={folder.id} folder={folder} allFolders={state.folders}
+            isActive={state.activeFolderId === folder.id}
+            expanded={expandedFolders.has(folder.id)}
+            renamingId={renamingId} renameValue={renameValue}
+            onRenameChange={setRenameValue}
+            onToggle={() =&gt; setExpandedFolders(prev =&gt; { const n = new Set(prev); n.has(folder.id) ? n.delete(folder.id) : n.add(folder.id); return n; })}
+            onSelect={() =&gt; actions.setActiveFolder(folder.id)}
+            onStartRename={(id, name) =&gt; { setRenamingId(id); setRenameValue(name); }}
+            onRename={doRename} onDelete={deleteFolder}
+            fileAssignments={state.fileAssignments} /&gt;
+        ))}
+      &lt;/div&gt;
+      &lt;div className="px-3 py-3 border-t border-ink-800/40"&gt;
+        &lt;button onClick={actions.logout} className="sidebar-item w-full text-red-400/70 hover:text-red-400 hover:bg-red-500/10"&gt;
+          &lt;LogOut size={14} /&gt; &lt;span&gt;Sign out&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+  );
+}
+
+function FolderItem({ folder, allFolders, isActive, expanded, renamingId, renameValue, onRenameChange, onToggle, onSelect, onStartRename, onRename, onDelete, fileAssignments }) {
+  const [showMenu, setShowMenu] = useState(false);
+  const children = allFolders.filter(f =&gt; f.parentId === folder.id);
+  const fileCount = Object.values(fileAssignments).filter(fid =&gt; fid === folder.id).length;
+  if (renamingId === folder.id) return (
+    &lt;div className="flex gap-1 mb-0.5"&gt;
+      &lt;input autoFocus value={renameValue} onChange={e =&gt; onRenameChange(e.target.value)}
+        onKeyDown={e =&gt; { if (e.key === 'Enter') onRename(folder.id); if (e.key === 'Escape') onRename(null); }}
+        className="flex-1 bg-ink-800 border border-ink-600 rounded-lg px-2 py-1 text-xs text-ink-100 focus:outline-none" /&gt;
+      &lt;button onClick={() =&gt; onRename(folder.id)} className="text-ink-300 px-1 text-xs"&gt;✓&lt;/button&gt;
+    &lt;/div&gt;
+  );
+  return (
+    &lt;div&gt;
+      &lt;div onClick={onSelect} className={`relative group flex items-center gap-1.5 px-2 py-1.5 rounded-lg cursor-pointer text-sm transition-all ${isActive ? 'bg-ink-800 text-ink-100' : 'text-ink-400 hover:text-ink-200 hover:bg-ink-800/50'}`}&gt;
+        {children.length &gt; 0 &amp;&amp; &lt;button onClick={e =&gt; { e.stopPropagation(); onToggle(); }} className="text-ink-600"&gt;{expanded ? &lt;ChevronDown size={11} /&gt; : &lt;ChevronRight size={11} /&gt;}&lt;/button&gt;}
+        &lt;Folder size={13} className="flex-shrink-0" /&gt;
+        &lt;span className="flex-1 truncate text-xs font-medium"&gt;{folder.name}&lt;/span&gt;
+        {fileCount &gt; 0 &amp;&amp; &lt;span className="text-[10px] bg-ink-700/50 text-ink-500 px-1 rounded"&gt;{fileCount}&lt;/span&gt;}
+        &lt;div className="relative opacity-0 group-hover:opacity-100"&gt;
+          &lt;button onClick={e =&gt; { e.stopPropagation(); setShowMenu(!showMenu); }} className="text-ink-600 hover:text-ink-300 px-0.5"&gt;⋯&lt;/button&gt;
+          {showMenu &amp;&amp; (
+            &lt;div className="absolute right-0 top-full mt-1 z-50 glass rounded-lg shadow-xl min-w-[120px] py-1" onMouseLeave={() =&gt; setShowMenu(false)}&gt;
+              &lt;button onClick={e =&gt; { e.stopPropagation(); onStartRename(folder.id, folder.name); setShowMenu(false); }} className="w-full text-left px-3 py-1.5 text-xs text-ink-300 hover:bg-ink-700/50"&gt;Rename&lt;/button&gt;
+              &lt;button onClick={e =&gt; { e.stopPropagation(); onDelete(folder.id); setShowMenu(false); }} className="w-full text-left px-3 py-1.5 text-xs text-red-400 hover:bg-red-500/10"&gt;Delete&lt;/button&gt;
+            &lt;/div&gt;
+          )}
+        &lt;/div&gt;
+      &lt;/div&gt;
+      {expanded &amp;&amp; children.map(child =&gt; (
+        &lt;div key={child.id} className="ml-4 border-l border-ink-800/60 pl-2"&gt;
+          &lt;FolderItem folder={child} allFolders={allFolders} isActive={false} expanded={false}
+            renamingId={renamingId} renameValue={renameValue} onRenameChange={onRenameChange}
+            onToggle={() =&gt; {}} onSelect={onSelect} onStartRename={onStartRename}
+            onRename={onRename} onDelete={onDelete} fileAssignments={fileAssignments} /&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f19">
+<div class="file-header"><span class="file-path">frontend/src/components/ui/TopBar.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React from 'react';
+import { Search, Command } from 'lucide-react';
+import { useApp } from '../../store/AppContext';
+
+export default function TopBar({ onSearchOpen }) {
+  const { state } = useApp();
+  const title = state.activeSection === 'recent' ? 'Recent'
+    : state.activeSection === 'folder' ? (state.folders.find(f =&gt; f.id === state.activeFolderId)?.name || 'Folder')
+    : 'My Library';
+
+  return (
+    &lt;header className="h-14 flex-shrink-0 flex items-center justify-between px-6 border-b border-ink-800/50 bg-ink-950/80 backdrop-blur-sm"&gt;
+      &lt;h2 className="font-display text-base font-semibold text-paper-100"&gt;{title}&lt;/h2&gt;
+      &lt;button onClick={onSearchOpen} className="flex items-center gap-2 bg-ink-900 border border-ink-800/60 rounded-xl px-3 py-2 text-ink-500 hover:text-ink-300 hover:border-ink-700 transition-all text-sm min-w-[200px]"&gt;
+        &lt;Search size={13} /&gt;
+        &lt;span className="flex-1 text-left text-xs"&gt;Quick search…&lt;/span&gt;
+        &lt;div className="flex items-center gap-0.5 text-[10px] bg-ink-800/80 px-1.5 py-0.5 rounded-md"&gt;&lt;Command size={9} /&gt;K&lt;/div&gt;
+      &lt;/button&gt;
+    &lt;/header&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f20">
+<div class="file-header"><span class="file-path">frontend/src/components/ui/SearchModal.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useState, useEffect, useRef } from 'react';
+import { Search, X, FileText, Clock } from 'lucide-react';
+import { useApp } from '../../store/AppContext';
+import { api } from '../../utils/api';
+import { cleanFileName, formatSize, formatRelativeDate } from '../../utils/format';
+import { recentStore } from '../../utils/storage';
+
+export default function SearchModal({ onClose }) {
+  const { state, actions } = useApp();
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const inputRef = useRef(null);
+  const debounceRef = useRef(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+    const handler = (e) =&gt; { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', handler);
+    return () =&gt; window.removeEventListener('keydown', handler);
+  }, [onClose]);
+
+  useEffect(() =&gt; {
+    if (!query.trim()) { setResults([]); return; }
+    clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(async () =&gt; {
+      setSearching(true);
+      try {
+        const res = await api.search(query);
+        setResults(res.files || []);
+      } catch {
+        const q = query.toLowerCase();
+        setResults(state.files.filter(f =&gt; f.name.toLowerCase().includes(q) || (f.caption &amp;&amp; f.caption.toLowerCase().includes(q))));
+      } finally { setSearching(false); }
+    }, 300);
+  }, [query]);
+
+  async function openFile(file) {
+    actions.openFile(file);
+    await recentStore.touch(file.id, file.name);
+    actions.addRecent({ fileId: file.id, fileName: file.name, openedAt: Date.now() });
+    onClose();
+  }
+
+  const displayList = query.trim() ? results : state.recentFiles.map(r =&gt; state.files.find(f =&gt; f.id === r.fileId)).filter(Boolean).slice(0, 6);
+
+  return (
+    &lt;div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] px-4" onClick={onClose}&gt;
+      &lt;div className="absolute inset-0 bg-ink-950/80 backdrop-blur-sm" /&gt;
+      &lt;div className="relative w-full max-w-xl glass rounded-2xl shadow-2xl overflow-hidden animate-slide-up" onClick={e =&gt; e.stopPropagation()}&gt;
+        &lt;div className="flex items-center gap-3 px-4 py-3.5 border-b border-ink-800/50"&gt;
+          {searching ? &lt;div className="w-4 h-4 border-2 border-ink-600 border-t-ink-300 rounded-full animate-spin flex-shrink-0" /&gt; : &lt;Search size={16} className="text-ink-500 flex-shrink-0" /&gt;}
+          &lt;input ref={inputRef} value={query} onChange={e =&gt; setQuery(e.target.value)} placeholder="Search your library…"
+            className="flex-1 bg-transparent text-ink-100 placeholder-ink-600 text-sm focus:outline-none" /&gt;
+          {query &amp;&amp; &lt;button onClick={() =&gt; setQuery('')} className="text-ink-600 hover:text-ink-300"&gt;&lt;X size={14} /&gt;&lt;/button&gt;}
+          &lt;kbd className="text-[10px] bg-ink-800 text-ink-500 px-2 py-1 rounded-lg border border-ink-700"&gt;ESC&lt;/kbd&gt;
+        &lt;/div&gt;
+        &lt;div className="max-h-80 overflow-y-auto"&gt;
+          {displayList.length === 0 &amp;&amp; query &amp;&amp; &lt;div className="py-10 text-center text-ink-600 text-sm"&gt;No results for "{query}"&lt;/div&gt;}
+          {displayList.map(file =&gt; (
+            &lt;button key={file.id} onClick={() =&gt; openFile(file)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-ink-800/50 transition-colors text-left"&gt;
+              &lt;div className="w-8 h-9 rounded-lg bg-ink-800 border border-ink-700/40 flex items-center justify-center flex-shrink-0"&gt;
+                &lt;FileText size={14} className="text-ink-400" /&gt;
+              &lt;/div&gt;
+              &lt;div className="flex-1 min-w-0"&gt;
+                &lt;p className="text-ink-100 text-sm truncate"&gt;{cleanFileName(file.name)}&lt;/p&gt;
+                &lt;p className="text-ink-600 text-xs"&gt;{formatSize(file.size)} · {formatRelativeDate(file.date)}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;span className="text-ink-700 text-xs"&gt;↵&lt;/span&gt;
+            &lt;/button&gt;
+          ))}
+        &lt;/div&gt;
+        &lt;div className="px-4 py-2.5 border-t border-ink-800/40 text-[11px] text-ink-700"&gt;
+          &lt;kbd className="bg-ink-800 px-1.5 py-0.5 rounded"&gt;ESC&lt;/kbd&gt; to close
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f21">
+<div class="file-header"><span class="file-path">frontend/src/components/library/LibraryView.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useEffect, useState, useMemo } from 'react';
+import { Grid, List, RefreshCw, AlertCircle, BookOpen } from 'lucide-react';
+import { useApp } from '../../store/AppContext';
+import { api } from '../../utils/api';
+import { progressStore, folderStore, recentStore } from '../../utils/storage';
+import { FileCard } from './FileCard';
+
+export default function LibraryView() {
+  const { state, actions } = useApp();
+  const [progresses, setProgresses] = useState({});
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() =&gt; { loadFiles(); loadLocalData(); }, []);
+
+  async function loadFiles() {
+    actions.setFilesLoading(true);
+    try {
+      const res = await api.getFiles();
+      actions.setFiles(res.files || []);
+      if (res.demo_mode !== undefined) actions.setDemoMode(res.demo_mode);
+    } catch (e) { actions.setFilesError(e.message); }
+  }
+
+  async function loadLocalData() {
+    const allProgress = await progressStore.getAll();
+    const map = {};
+    for (const p of allProgress) map[p.fileId] = p;
+    setProgresses(map);
+    const folders = await folderStore.getAll();
+    actions.setFolders(folders);
+    const assignments = {};
+    for (const folder of folders) {
+      const assigned = await folderStore.getFilesInFolder(folder.id);
+      for (const a of assigned) assignments[a.fileId] = a.folderId;
+    }
+    actions.setFileAssignments(assignments);
+    const recent = await recentStore.getAll(20);
+    actions.setRecent(recent);
+  }
+
+  async function refresh() { setRefreshing(true); await loadFiles(); setRefreshing(false); }
+
+  const displayedFiles = useMemo(() =&gt; {
+    let files = state.files;
+    if (state.activeSection === 'search') files = state.searchResults;
+    else if (state.activeSection === 'recent') {
+      const ids = state.recentFiles.map(r =&gt; r.fileId);
+      files = ids.map(id =&gt; state.files.find(f =&gt; f.id === id)).filter(Boolean);
+    } else if (state.activeSection === 'folder' &amp;&amp; state.activeFolderId) {
+      const inFolder = Object.entries(state.fileAssignments).filter(([, fid]) =&gt; fid === state.activeFolderId).map(([fid]) =&gt; fid);
+      files = state.files.filter(f =&gt; inFolder.includes(f.id));
+    }
+    return files;
+  }, [state.files, state.activeSection, state.searchResults, state.recentFiles, state.activeFolderId, state.fileAssignments]);
+
+  return (
+    &lt;div className="flex-1 overflow-y-auto p-6"&gt;
+      &lt;div className="flex items-center justify-between mb-6"&gt;
+        &lt;div&gt;
+          &lt;p className="text-ink-500 text-sm"&gt;{displayedFiles.length} documents&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div className="flex items-center gap-2"&gt;
+          &lt;button onClick={refresh} disabled={refreshing} className="p-2 text-ink-500 hover:text-ink-200 rounded-lg hover:bg-ink-800/50 transition-all"&gt;
+            &lt;RefreshCw size={15} className={refreshing ? 'animate-spin' : ''} /&gt;
+          &lt;/button&gt;
+          &lt;div className="flex bg-ink-900 border border-ink-800/50 rounded-lg p-0.5"&gt;
+            &lt;button onClick={() =&gt; actions.setViewMode('grid')} className={`p-1.5 rounded-md transition-all ${state.viewMode === 'grid' ? 'bg-ink-700 text-ink-100' : 'text-ink-500'}`}&gt;&lt;Grid size={14} /&gt;&lt;/button&gt;
+            &lt;button onClick={() =&gt; actions.setViewMode('list')} className={`p-1.5 rounded-md transition-all ${state.viewMode === 'list' ? 'bg-ink-700 text-ink-100' : 'text-ink-500'}`}&gt;&lt;List size={14} /&gt;&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {state.filesLoading &amp;&amp; (
+        &lt;div className={state.viewMode === 'grid' ? 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4' : 'space-y-1'}&gt;
+          {Array.from({ length: 8 }).map((_, i) =&gt; &lt;SkeletonCard key={i} list={state.viewMode === 'list'} /&gt;)}
+        &lt;/div&gt;
+      )}
+
+      {state.filesError &amp;&amp; (
+        &lt;div className="flex flex-col items-center justify-center py-16 text-center"&gt;
+          &lt;AlertCircle size={32} className="text-red-400 mb-3" /&gt;
+          &lt;p className="text-ink-300 mb-4"&gt;{state.filesError}&lt;/p&gt;
+          &lt;button onClick={loadFiles} className="btn-primary text-sm"&gt;Retry&lt;/button&gt;
+        &lt;/div&gt;
+      )}
+
+      {!state.filesLoading &amp;&amp; !state.filesError &amp;&amp; displayedFiles.length === 0 &amp;&amp; (
+        &lt;div className="flex flex-col items-center justify-center py-20 text-center"&gt;
+          &lt;BookOpen size={40} className="text-ink-700 mb-4" /&gt;
+          &lt;p className="text-ink-400"&gt;No PDFs found&lt;/p&gt;
+        &lt;/div&gt;
+      )}
+
+      {!state.filesLoading &amp;&amp; !state.filesError &amp;&amp; displayedFiles.length &gt; 0 &amp;&amp; (
+        state.viewMode === 'grid' ? (
+          &lt;div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 animate-fade-in"&gt;
+            {displayedFiles.map(file =&gt; &lt;FileCard key={file.id} file={file} progress={progresses[file.id]} /&gt;)}
+          &lt;/div&gt;
+        ) : (
+          &lt;div className="space-y-0.5 animate-fade-in"&gt;
+            {displayedFiles.map(file =&gt; &lt;FileCard key={file.id} file={file} progress={progresses[file.id]} /&gt;)}
+          &lt;/div&gt;
+        )
+      )}
+    &lt;/div&gt;
+  );
+}
+
+function SkeletonCard({ list }) {
+  if (list) return (
+    &lt;div className="flex items-center gap-4 px-4 py-3 rounded-xl"&gt;
+      &lt;div className="w-8 h-10 rounded-lg shimmer" /&gt;
+      &lt;div className="flex-1"&gt;&lt;div className="h-3 w-3/4 rounded shimmer mb-1.5" /&gt;&lt;div className="h-2 w-1/2 rounded shimmer" /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  );
+  return (
+    &lt;div className="rounded-2xl overflow-hidden border border-ink-800/30"&gt;
+      &lt;div className="h-36 shimmer" /&gt;
+      &lt;div className="p-3"&gt;&lt;div className="h-3 w-3/4 rounded shimmer mb-1.5" /&gt;&lt;div className="h-2 w-1/2 rounded shimmer" /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f22">
+<div class="file-header"><span class="file-path">frontend/src/components/library/FileCard.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useState } from 'react';
+import { BookOpen, MoreVertical, FolderInput } from 'lucide-react';
+import { formatSize, formatRelativeDate, cleanFileName, getInitials, stringToColor } from '../../utils/format';
+import { useApp } from '../../store/AppContext';
+import { folderStore, recentStore } from '../../utils/storage';
+
+export function FileCard({ file, progress }) {
+  const { state, actions } = useApp();
+  const [showMenu, setShowMenu] = useState(false);
+  const [showFolderPicker, setShowFolderPicker] = useState(false);
+  const title = cleanFileName(file.name);
+  const initials = getInitials(file.name);
+  const coverColor = stringToColor(file.id);
+  const assignedFolderId = state.fileAssignments[file.id];
+  const assignedFolder = state.folders.find(f =&gt; f.id === assignedFolderId);
+  const pct = progress ? progress.percent : 0;
+
+  async function openFile() {
+    actions.openFile(file);
+    await recentStore.touch(file.id, file.name);
+    actions.addRecent({ fileId: file.id, fileName: file.name, openedAt: Date.now() });
+  }
+
+  async function assignToFolder(folderId) {
+    await folderStore.assignFile(file.id, folderId);
+    actions.assignFile(file.id, folderId);
+    setShowFolderPicker(false); setShowMenu(false);
+  }
+
+  if (state.viewMode === 'list') {
+    return (
+      &lt;div onClick={openFile} className="group flex items-center gap-4 px-4 py-3 rounded-xl border border-transparent hover:bg-ink-800/50 hover:border-ink-700/40 cursor-pointer transition-all"&gt;
+        &lt;div className="w-8 h-10 rounded-lg flex-shrink-0 flex items-center justify-center text-xs font-bold text-white/80 shadow"
+          style={{ background: `linear-gradient(135deg, ${coverColor}, ${coverColor}aa)` }}&gt;{initials.slice(0,2)}&lt;/div&gt;
+        &lt;div className="flex-1 min-w-0"&gt;
+          &lt;p className="text-ink-100 text-sm font-medium truncate"&gt;{title}&lt;/p&gt;
+          &lt;div className="flex items-center gap-2 mt-0.5"&gt;
+            &lt;span className="text-ink-500 text-xs"&gt;{formatSize(file.size)}&lt;/span&gt;
+            &lt;span className="text-ink-700 text-xs"&gt;·&lt;/span&gt;
+            &lt;span className="text-ink-500 text-xs"&gt;{formatRelativeDate(file.date)}&lt;/span&gt;
+            {assignedFolder &amp;&amp; &lt;span className="text-ink-600 text-xs"&gt;📁 {assignedFolder.name}&lt;/span&gt;}
+          &lt;/div&gt;
+        &lt;/div&gt;
+        {pct &gt; 0 &amp;&amp; &lt;div className="flex items-center gap-2"&gt;
+          &lt;div className="w-20 h-1 bg-ink-800 rounded-full overflow-hidden"&gt;&lt;div className="progress-bar h-full" style={{ width: `${pct}%` }} /&gt;&lt;/div&gt;
+          &lt;span className="text-ink-500 text-xs"&gt;{pct}%&lt;/span&gt;
+        &lt;/div&gt;}
+      &lt;/div&gt;
+    );
+  }
+
+  return (
+    &lt;div onClick={openFile} className="group relative flex flex-col rounded-2xl border border-ink-800/50 bg-ink-900/40 hover:bg-ink-800/60 hover:border-ink-600/50 cursor-pointer transition-all duration-200 overflow-hidden shadow-sm hover:shadow-lg"&gt;
+      &lt;div className="h-36 flex items-end justify-start p-4 relative" style={{ background: `linear-gradient(160deg, ${coverColor}33, ${coverColor}88)` }}&gt;
+        &lt;div className="absolute left-0 top-0 bottom-0 w-3 opacity-40" style={{ background: `linear-gradient(to right, ${coverColor}88, transparent)` }} /&gt;
+        &lt;div className="w-12 h-14 rounded-lg shadow-xl flex items-center justify-center text-sm font-bold text-white/90 border border-white/10 relative" style={{ background: coverColor }}&gt;
+          {initials.slice(0,2)}
+        &lt;/div&gt;
+        {pct &gt; 0 &amp;&amp; (
+          &lt;div className="absolute top-3 right-3"&gt;
+            &lt;svg width="28" height="28" className="rotate-[-90deg]"&gt;
+              &lt;circle cx="14" cy="14" r="11" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="2.5" /&gt;
+              &lt;circle cx="14" cy="14" r="11" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="2.5"
+                strokeDasharray={`${2*Math.PI*11}`} strokeDashoffset={`${2*Math.PI*11*(1-pct/100)}`} strokeLinecap="round" /&gt;
+            &lt;/svg&gt;
+            &lt;span className="absolute inset-0 flex items-center justify-center text-[8px] text-white/80 rotate-90 font-mono"&gt;{pct}%&lt;/span&gt;
+          &lt;/div&gt;
+        )}
+        {assignedFolder &amp;&amp; &lt;div className="absolute bottom-2 right-2 text-[10px] bg-black/40 text-white/60 px-1.5 py-0.5 rounded-md"&gt;📁 {assignedFolder.name}&lt;/div&gt;}
+      &lt;/div&gt;
+      &lt;div className="p-3 flex-1"&gt;
+        &lt;p className="text-ink-100 text-xs font-medium leading-snug line-clamp-2 mb-1"&gt;{title}&lt;/p&gt;
+        &lt;div className="flex items-center gap-2 text-ink-600 text-[11px]"&gt;
+          &lt;span&gt;{formatSize(file.size)}&lt;/span&gt;&lt;span&gt;·&lt;/span&gt;&lt;span&gt;{formatRelativeDate(file.date)}&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div className="absolute inset-0 flex items-center justify-center bg-ink-950/60 opacity-0 group-hover:opacity-100 transition-opacity"&gt;
+        &lt;div className="bg-ink-700 border border-ink-600 rounded-xl px-4 py-2 flex items-center gap-2 text-ink-100 text-sm font-medium shadow-xl"&gt;
+          &lt;BookOpen size={14} /&gt; {pct &gt; 0 ? 'Continue' : 'Open'}
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity" onClick={e =&gt; e.stopPropagation()}&gt;
+        &lt;div className="relative"&gt;
+          &lt;button onClick={() =&gt; setShowMenu(!showMenu)} className="p-1 bg-ink-900/80 rounded-lg text-ink-500 hover:text-ink-200"&gt;&lt;MoreVertical size={14} /&gt;&lt;/button&gt;
+          {showMenu &amp;&amp; (
+            &lt;div className="absolute z-50 top-full mt-1 glass rounded-xl shadow-2xl min-w-[160px] py-1.5" onMouseLeave={() =&gt; { setShowMenu(false); setShowFolderPicker(false); }}&gt;
+              &lt;button onClick={() =&gt; setShowFolderPicker(!showFolderPicker)} className="w-full flex items-center gap-2 px-3 py-2 text-xs text-ink-300 hover:bg-ink-700/50"&gt;
+                &lt;FolderInput size={12} /&gt; Move to folder
+              &lt;/button&gt;
+              {showFolderPicker &amp;&amp; state.folders.map(f =&gt; (
+                &lt;button key={f.id} onClick={() =&gt; assignToFolder(f.id)} className="w-full text-left px-4 py-1.5 text-xs text-ink-400 hover:bg-ink-700/50"&gt;
+                  {assignedFolderId === f.id ? '✓ ' : '   '}{f.name}
+                &lt;/button&gt;
+              ))}
+            &lt;/div&gt;
+          )}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f23">
+<div class="file-header"><span class="file-path">frontend/src/components/reader/PDFReader.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Maximize2, Minimize2, Bookmark, BookmarkCheck, Highlighter, MessageSquare, Sun, Moon, Coffee, Layers } from 'lucide-react';
+import { useApp } from '../../store/AppContext';
+import { api } from '../../utils/api';
+import { highlightStore, bookmarkStore, progressStore } from '../../utils/storage';
+import { cleanFileName } from '../../utils/format';
+import ThumbnailSidebar from './ThumbnailSidebar';
+import AnnotationSidebar from './AnnotationSidebar';
+
+let pdfjsLib = null;
+async function getPdfJs() {
+  if (pdfjsLib) return pdfjsLib;
+  pdfjsLib = await import('pdfjs-dist');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
+  return pdfjsLib;
+}
+
+const READER_MODES = {
+  dark:  { bg: '#0e0b08', text: '#e8ddd0', canvas: 'brightness(0.88) contrast(1.05)' },
+  sepia: { bg: '#f4efe6', text: '#5c4a32', canvas: 'sepia(0.4) brightness(0.97)' },
+  light: { bg: '#ffffff', text: '#1a1a1a', canvas: 'brightness(1) contrast(1)' },
+};
+
+export default function PDFReader() {
+  const { state, actions } = useApp();
+  const file = state.openFile;
+  const readerMode = state.readerMode;
+  const [pdfDoc, setPdfDoc] = useState(null);
+  const [numPages, setNumPages] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [scale, setScale] = useState(1.3);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [fullscreen, setFullscreen] = useState(false);
+  const [showThumbs, setShowThumbs] = useState(true);
+  const [showAnnotations, setShowAnnotations] = useState(false);
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [highlights, setHighlights] = useState([]);
+  const [bookmarks, setBookmarks] = useState([]);
+  const [highlightMode, setHighlightMode] = useState(false);
+  const [activeHighlightColor, setActiveHighlightColor] = useState('yellow');
+  const canvasRef = useRef(null);
+  const textLayerRef = useRef(null);
+  const containerRef = useRef(null);
+  const renderTaskRef = useRef(null);
+  const modeStyle = READER_MODES[readerMode];
+
+  useEffect(() =&gt; {
+    if (!file) return;
+    loadPDF(); loadAnnotations(); restoreProgress();
+    const handleKey = (e) =&gt; {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') setCurrentPage(p =&gt; Math.min(p+1, numPages));
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') setCurrentPage(p =&gt; Math.max(p-1, 1));
+      if (e.key === 'Escape') actions.closeFile();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () =&gt; window.removeEventListener('keydown', handleKey);
+  }, [file]);
+
+  async function loadPDF() {
+    setLoading(true); setError('');
+    try {
+      const lib = await getPdfJs();
+      const doc = await lib.getDocument({
+        url: api.getStreamUrl(file.id),
+        httpHeaders: { Authorization: `Bearer ${localStorage.getItem('airnotes_token')}` },
+        rangeChunkSize: 65536,
+      }).promise;
+      setPdfDoc(doc); setNumPages(doc.numPages); setLoading(false);
+    } catch (e) { setError(e.message || 'Failed to load PDF'); setLoading(false); }
+  }
+
+  async function loadAnnotations() {
+    const hl = await highlightStore.getByFile(file.id); setHighlights(hl);
+    const bm = await bookmarkStore.getByFile(file.id); setBookmarks(bm);
+  }
+
+  async function restoreProgress() {
+    const prog = await progressStore.get(file.id);
+    if (prog &amp;&amp; prog.currentPage &gt; 1) setCurrentPage(prog.currentPage);
+  }
+
+  useEffect(() =&gt; { if (pdfDoc &amp;&amp; canvasRef.current) renderPage(currentPage); }, [pdfDoc, currentPage, scale, readerMode]);
+
+  const renderPage = useCallback(async (pageNum) =&gt; {
+    if (!pdfDoc || !canvasRef.current) return;
+    if (renderTaskRef.current) { renderTaskRef.current.cancel(); renderTaskRef.current = null; }
+    try {
+      const page = await pdfDoc.getPage(pageNum);
+      const viewport = page.getViewport({ scale });
+      const canvas = canvasRef.current;
+      canvas.width = viewport.width; canvas.height = viewport.height;
+      const renderTask = page.render({ canvasContext: canvas.getContext('2d'), viewport });
+      renderTaskRef.current = renderTask;
+      await renderTask.promise;
+      renderTaskRef.current = null;
+      await progressStore.save(file.id, pageNum, pdfDoc.numPages);
+      setIsBookmarked(await bookmarkStore.isBookmarked(file.id, pageNum));
+    } catch (e) { if (e.name !== 'RenderingCancelledException') console.error(e); }
+  }, [pdfDoc, scale, file]);
+
+  async function toggleBookmark() {
+    if (isBookmarked) { await bookmarkStore.remove(file.id, currentPage); setIsBookmarked(false); setBookmarks(prev =&gt; prev.filter(b =&gt; b.page !== currentPage)); }
+    else { await bookmarkStore.add(file.id, currentPage); setIsBookmarked(true); setBookmarks(await bookmarkStore.getByFile(file.id)); }
+  }
+
+  async function handleTextSelection() {
+    if (!highlightMode) return;
+    const text = window.getSelection()?.toString().trim();
+    if (!text || text.length &lt; 2) return;
+    const id = await highlightStore.add(file.id, currentPage, text, activeHighlightColor);
+    const newHL = { id, fileId: file.id, page: currentPage, text, color: activeHighlightColor, createdAt: Date.now() };
+    setHighlights(prev =&gt; [...prev, newHL]);
+    window.getSelection().removeAllRanges();
+  }
+
+  async function deleteHighlight(id) { await highlightStore.delete(id); setHighlights(prev =&gt; prev.filter(h =&gt; h.id !== id)); }
+
+  const progress = numPages &gt; 0 ? Math.round((currentPage / numPages) * 100) : 0;
+  if (!file) return null;
+
+  return (
+    &lt;div ref={containerRef} className="fixed inset-0 z-40 flex flex-col" style={{ background: modeStyle.bg, color: modeStyle.text }}&gt;
+      &lt;div className="flex items-center gap-2 px-4 py-2.5 border-b flex-shrink-0" style={{ borderColor: readerMode === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.1)' }}&gt;
+        &lt;button onClick={() =&gt; actions.closeFile()} className="p-1.5 rounded-lg hover:bg-black/10 opacity-60 hover:opacity-100"&gt;&lt;X size={16} /&gt;&lt;/button&gt;
+        &lt;div className="flex-1 min-w-0 px-2"&gt;
+          &lt;p className="text-sm font-medium truncate opacity-80"&gt;{cleanFileName(file.name)}&lt;/p&gt;
+          &lt;p className="text-[10px] opacity-40"&gt;{currentPage} / {numPages}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div className="flex items-center gap-0.5 bg-black/10 rounded-lg p-0.5"&gt;
+          {[{ key:'dark',icon:Moon },{ key:'sepia',icon:Coffee },{ key:'light',icon:Sun }].map(({ key, icon: Icon }) =&gt; (
+            &lt;button key={key} onClick={() =&gt; actions.setReaderMode(key)} className={`p-1.5 rounded-md transition-all ${readerMode === key ? 'bg-white/20' : 'opacity-40 hover:opacity-70'}`}&gt;&lt;Icon size={13} /&gt;&lt;/button&gt;
+          ))}
+        &lt;/div&gt;
+        &lt;div className="flex items-center gap-1 bg-black/10 rounded-lg px-2 py-1"&gt;
+          &lt;button onClick={() =&gt; setScale(s =&gt; Math.max(s-0.2, 0.5))} className="opacity-60 hover:opacity-100"&gt;&lt;ZoomOut size={13} /&gt;&lt;/button&gt;
+          &lt;button onClick={() =&gt; setScale(1.3)} className="text-xs font-mono opacity-70 w-10 text-center"&gt;{Math.round(scale*100)}%&lt;/button&gt;
+          &lt;button onClick={() =&gt; setScale(s =&gt; Math.min(s+0.2, 3))} className="opacity-60 hover:opacity-100"&gt;&lt;ZoomIn size={13} /&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;button onClick={toggleBookmark} className={`p-1.5 rounded-lg ${isBookmarked ? 'text-amber-400' : 'opacity-50 hover:opacity-100'}`}&gt;
+          {isBookmarked ? &lt;BookmarkCheck size={15} /&gt; : &lt;Bookmark size={15} /&gt;}
+        &lt;/button&gt;
+        &lt;button onClick={() =&gt; setHighlightMode(!highlightMode)} className={`p-1.5 rounded-lg ${highlightMode ? 'bg-yellow-400/20 text-yellow-400' : 'opacity-50 hover:opacity-100'}`}&gt;&lt;Highlighter size={15} /&gt;&lt;/button&gt;
+        &lt;button onClick={() =&gt; { setShowAnnotations(!showAnnotations); setShowThumbs(false); }} className={`p-1.5 rounded-lg ${showAnnotations ? 'bg-black/20' : 'opacity-50'}`}&gt;&lt;MessageSquare size={15} /&gt;&lt;/button&gt;
+        &lt;button onClick={() =&gt; { setShowThumbs(!showThumbs); setShowAnnotations(false); }} className={`p-1.5 rounded-lg ${showThumbs ? 'bg-black/20' : 'opacity-50'}`}&gt;&lt;Layers size={15} /&gt;&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div className="h-0.5 flex-shrink-0" style={{ background: 'rgba(0,0,0,0.1)' }}&gt;
+        &lt;div className="progress-bar h-full" style={{ width: `${progress}%` }} /&gt;
+      &lt;/div&gt;
+
+      &lt;div className="flex flex-1 overflow-hidden"&gt;
+        {showThumbs &amp;&amp; pdfDoc &amp;&amp; &lt;ThumbnailSidebar pdfDoc={pdfDoc} numPages={numPages} currentPage={currentPage} onGoTo={setCurrentPage} bookmarks={bookmarks} readerMode={readerMode} /&gt;}
+        &lt;div className="flex-1 overflow-auto flex flex-col items-center py-8 px-4"
+          style={{ background: readerMode === 'dark' ? '#161210' : readerMode === 'sepia' ? '#ede8de' : '#e8e8e8' }}
+          onMouseUp={handleTextSelection}&gt;
+          {loading &amp;&amp; &lt;div className="flex flex-col items-center justify-center flex-1 gap-4"&gt;&lt;div className="w-8 h-8 border-2 border-ink-600 border-t-ink-300 rounded-full animate-spin" /&gt;&lt;p className="text-sm opacity-50"&gt;Loading PDF…&lt;/p&gt;&lt;/div&gt;}
+          {error &amp;&amp; &lt;div className="text-center py-16"&gt;&lt;p className="text-red-400"&gt;{error}&lt;/p&gt;&lt;button onClick={loadPDF} className="btn-primary mt-4 text-sm"&gt;Retry&lt;/button&gt;&lt;/div&gt;}
+          {!loading &amp;&amp; !error &amp;&amp; (
+            &lt;div className="pdf-page-wrapper"&gt;
+              &lt;canvas ref={canvasRef} style={{ filter: modeStyle.canvas, display: 'block', maxWidth: '100%' }} /&gt;
+              &lt;div ref={textLayerRef} style={{ position:'absolute', top:0, left:0, overflow:'hidden', cursor: highlightMode ? 'crosshair' : 'text', userSelect:'text' }} /&gt;
+              {highlightMode &amp;&amp; (
+                &lt;div className="absolute top-3 right-3 flex gap-1.5 bg-black/60 backdrop-blur-sm rounded-xl p-1.5"&gt;
+                  {['yellow','green','blue','pink'].map(color =&gt; (
+                    &lt;button key={color} onClick={() =&gt; setActiveHighlightColor(color)}
+                      className={`w-5 h-5 rounded-full transition-transform ${activeHighlightColor === color ? 'scale-125 ring-2 ring-white/50' : ''}`}
+                      style={{ background: {yellow:'#fbbf24',green:'#4ade80',blue:'#60a5fa',pink:'#fb7185'}[color] }} /&gt;
+                  ))}
+                &lt;/div&gt;
+              )}
+            &lt;/div&gt;
+          )}
+        &lt;/div&gt;
+        {showAnnotations &amp;&amp; &lt;AnnotationSidebar highlights={highlights} bookmarks={bookmarks} currentPage={currentPage} onGoTo={setCurrentPage} onDeleteHighlight={deleteHighlight} readerMode={readerMode} /&gt;}
+      &lt;/div&gt;
+
+      &lt;div className="flex items-center justify-center gap-4 px-6 py-3 border-t flex-shrink-0 relative" style={{ borderColor: 'rgba(255,255,255,0.06)' }}&gt;
+        &lt;button onClick={() =&gt; setCurrentPage(p =&gt; Math.max(p-1,1))} disabled={currentPage &lt;= 1} className="p-2 rounded-xl disabled:opacity-20 hover:bg-black/10"&gt;&lt;ChevronLeft size={18} /&gt;&lt;/button&gt;
+        &lt;div className="flex items-center gap-2"&gt;
+          &lt;input type="number" value={currentPage} min={1} max={numPages} onChange={e =&gt; setCurrentPage(Math.max(1, Math.min(parseInt(e.target.value)||1, numPages)))}
+            className="w-14 text-center bg-black/10 rounded-lg px-2 py-1 text-sm font-mono focus:outline-none" style={{ color: modeStyle.text }} /&gt;
+          &lt;span className="text-sm opacity-40"&gt;/ {numPages}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;button onClick={() =&gt; setCurrentPage(p =&gt; Math.min(p+1,numPages))} disabled={currentPage &gt;= numPages} className="p-2 rounded-xl disabled:opacity-20 hover:bg-black/10"&gt;&lt;ChevronRight size={18} /&gt;&lt;/button&gt;
+        &lt;span className="absolute right-6 text-xs opacity-30"&gt;{progress}%&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f24">
+<div class="file-header"><span class="file-path">frontend/src/components/reader/ThumbnailSidebar.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { Bookmark } from 'lucide-react';
+
+export default function ThumbnailSidebar({ pdfDoc, numPages, currentPage, onGoTo, bookmarks, readerMode }) {
+  const [thumbs, setThumbs] = useState({});
+  const containerRef = useRef(null);
+  const observerRef = useRef(null);
+  const renderQueueRef = useRef([]);
+  const renderingRef = useRef(false);
+  const bookmarkedPages = new Set(bookmarks.map(b =&gt; b.page));
+
+  useEffect(() =&gt; {
+    observerRef.current = new IntersectionObserver((entries) =&gt; {
+      entries.forEach(entry =&gt; {
+        const pageNum = parseInt(entry.target.dataset.page);
+        if (entry.isIntersecting &amp;&amp; !thumbs[pageNum]) { renderQueueRef.current.push(pageNum); processQueue(); }
+      });
+    }, { root: containerRef.current, rootMargin: '200px', threshold: 0 });
+    return () =&gt; observerRef.current?.disconnect();
+  }, [thumbs]);
+
+  const processQueue = useCallback(async () =&gt; {
+    if (renderingRef.current || renderQueueRef.current.length === 0) return;
+    renderingRef.current = true;
+    const pageNum = renderQueueRef.current.shift();
+    try {
+      const page = await pdfDoc.getPage(pageNum);
+      const viewport = page.getViewport({ scale: 0.18 });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width; canvas.height = viewport.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      setThumbs(prev =&gt; ({ ...prev, [pageNum]: canvas.toDataURL('image/jpeg', 0.7) }));
+    } catch (e) { if (e.name !== 'RenderingCancelledException') console.warn(e); }
+    finally { renderingRef.current = false; setTimeout(processQueue, 20); }
+  }, [pdfDoc]);
+
+  useEffect(() =&gt; {
+    containerRef.current?.querySelector(`[data-page="${currentPage}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [currentPage]);
+
+  const bg = readerMode === 'dark' ? '#0a0806' : readerMode === 'sepia' ? '#e8e2d8' : '#e0e0e0';
+
+  return (
+    &lt;div ref={containerRef} className="w-36 flex-shrink-0 overflow-y-auto border-r flex flex-col gap-2 py-3 px-2"
+      style={{ background: bg, borderColor: 'rgba(255,255,255,0.06)' }}&gt;
+      {Array.from({ length: numPages }, (_, i) =&gt; i + 1).map(pageNum =&gt; (
+        &lt;ThumbItem key={pageNum} pageNum={pageNum} thumb={thumbs[pageNum]}
+          isActive={pageNum === currentPage} isBookmarked={bookmarkedPages.has(pageNum)}
+          onClick={() =&gt; onGoTo(pageNum)} observerRef={observerRef} readerMode={readerMode} /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+function ThumbItem({ pageNum, thumb, isActive, isBookmarked, onClick, observerRef, readerMode }) {
+  const ref = useRef(null);
+  useEffect(() =&gt; {
+    const el = ref.current;
+    if (el &amp;&amp; observerRef.current) { observerRef.current.observe(el); return () =&gt; observerRef.current?.unobserve(el); }
+  }, []);
+  const activeBorder = readerMode === 'sepia' ? '#7d6344' : '#967852';
+  return (
+    &lt;div ref={ref} data-page={pageNum} onClick={onClick} className="relative cursor-pointer rounded-lg overflow-hidden flex-shrink-0 transition-all"
+      style={{ border: isActive ? `2px solid ${activeBorder}` : '2px solid transparent' }}&gt;
+      {thumb ? &lt;img src={thumb} alt={`Page ${pageNum}`} className="w-full block" /&gt;
+        : &lt;div className="w-full aspect-[3/4] flex items-center justify-center text-xs opacity-20" style={{ background: '#1c1610' }}&gt;{pageNum}&lt;/div&gt;}
+      {isBookmarked &amp;&amp; &lt;div className="absolute top-1 right-1"&gt;&lt;Bookmark size={10} className="text-amber-400 fill-amber-400" /&gt;&lt;/div&gt;}
+      &lt;div className="absolute bottom-0 left-0 right-0 text-center text-[9px] py-0.5 font-mono" style={{ background:'rgba(0,0,0,0.4)', color:'#fff' }}&gt;{pageNum}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f25">
+<div class="file-header"><span class="file-path">frontend/src/components/reader/AnnotationSidebar.jsx</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>import React, { useState } from 'react';
+import { Highlighter, Bookmark, Trash2 } from 'lucide-react';
+
+const COLOR_MAP = { yellow:'#fbbf24', green:'#4ade80', blue:'#60a5fa', pink:'#fb7185' };
+
+export default function AnnotationSidebar({ highlights, bookmarks, currentPage, onGoTo, onDeleteHighlight, readerMode }) {
+  const [tab, setTab] = useState('highlights');
+  const bg = readerMode === 'dark' ? '#0a0806' : readerMode === 'sepia' ? '#e8e2d8' : '#f0f0f0';
+  const text = readerMode === 'dark' ? '#c4b396' : readerMode === 'sepia' ? '#5c4a32' : '#333';
+
+  return (
+    &lt;div className="w-64 flex-shrink-0 border-l flex flex-col overflow-hidden" style={{ background: bg, borderColor: 'rgba(255,255,255,0.06)', color: text }}&gt;
+      &lt;div className="flex border-b" style={{ borderColor: 'rgba(255,255,255,0.06)' }}&gt;
+        {[{ key:'highlights', icon:Highlighter, label:'Highlights', count:highlights.length }, { key:'bookmarks', icon:Bookmark, label:'Bookmarks', count:bookmarks.length }].map(({ key, icon: Icon, label, count }) =&gt; (
+          &lt;button key={key} onClick={() =&gt; setTab(key)} className="flex-1 flex flex-col items-center gap-0.5 py-3 text-xs transition-all"
+            style={{ opacity: tab === key ? 1 : 0.4, borderBottom: tab === key ? '2px solid #967852' : '2px solid transparent' }}&gt;
+            &lt;Icon size={14} /&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;span className="text-[10px] opacity-60"&gt;({count})&lt;/span&gt;
+          &lt;/button&gt;
+        ))}
+      &lt;/div&gt;
+      &lt;div className="flex-1 overflow-y-auto p-3 space-y-2"&gt;
+        {tab === 'highlights' &amp;&amp; (highlights.length === 0
+          ? &lt;p className="text-xs opacity-40 text-center py-8"&gt;No highlights yet&lt;/p&gt;
+          : highlights.sort((a,b) =&gt; a.page - b.page).map(h =&gt; (
+            &lt;div key={h.id} className="rounded-xl p-3 cursor-pointer group" onClick={() =&gt; onGoTo(h.page)}
+              style={{ background: `${COLOR_MAP[h.color]}18`, border: `1px solid ${COLOR_MAP[h.color]}33` }}&gt;
+              &lt;div className="flex items-start justify-between mb-1"&gt;
+                &lt;span className="text-[10px] opacity-50"&gt;Page {h.page}&lt;/span&gt;
+                &lt;button onClick={e =&gt; { e.stopPropagation(); onDeleteHighlight(h.id); }} className="opacity-0 group-hover:opacity-60"&gt;&lt;Trash2 size={10} /&gt;&lt;/button&gt;
+              &lt;/div&gt;
+              &lt;p className="text-xs italic line-clamp-3"&gt;"{h.text}"&lt;/p&gt;
+            &lt;/div&gt;
+          ))
+        )}
+        {tab === 'bookmarks' &amp;&amp; (bookmarks.length === 0
+          ? &lt;p className="text-xs opacity-40 text-center py-8"&gt;No bookmarks yet&lt;/p&gt;
+          : bookmarks.sort((a,b) =&gt; a.page - b.page).map(b =&gt; (
+            &lt;div key={b.id} onClick={() =&gt; onGoTo(b.page)} className="rounded-xl p-3 cursor-pointer flex items-center gap-3 hover:opacity-80"
+              style={{ background:'rgba(251,191,36,0.1)', border:'1px solid rgba(251,191,36,0.2)' }}&gt;
+              &lt;Bookmark size={14} className="text-amber-400 fill-amber-400 flex-shrink-0" /&gt;
+              &lt;p className="text-xs font-medium"&gt;Page {b.page}&lt;/p&gt;
+            &lt;/div&gt;
+          ))
+        )}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+</div>
+
+<div class="file-block" id="f26">
+<div class="file-header"><span class="file-path">package.json (root)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>{
+  "name": "airnotes",
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev"
+  },
+  "private": true
+}</pre>
+</div>
+
+<script>
+function copyCode(btn) {
+  const pre = btn.closest('.file-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {
+    // Fallback for older mobile browsers
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
